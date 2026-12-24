@@ -4,3 +4,6 @@ __pycache__/
 *.tmp*
 *.log
 scratch/
+.taste-skill/
+shots/
+dist/

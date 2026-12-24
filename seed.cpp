@@ -8,6 +8,7 @@
 using Code=uint64_t;
 constexpr int D=12, W=48, POP=8, ROUNDS=6;
 constexpr int LIVE=0, FROZEN=1, RANDOM=2, CEM=3, FLIP=4, TUTOR=5;
+constexpr int MIX_LIVE=6, MIX_FROZEN=7, MIX_TUTOR=8;
 constexpr int MT=4; // validation skill, validation accuracy, test skill, test accuracy
 
 struct Stream {
@@ -88,6 +89,10 @@ template<int B> struct Search {
             for(int k=0;k<POP;k++)
                 diff+=sign(candidates[order[k]],j)*(k<POP/2?1:-1);
             p[j]=rule(2*p[j]-1,elite,sign(candidates[order[0]],j),sign(best,j),diff/POP);
+            if(mode>=MIX_LIVE && mode<=MIX_TUTOR){
+                static_assert(W==4*D);
+                p[j]=.25f*p[j]+.75f*((best>>j)&1);
+            }
         }
     }
 };
@@ -121,7 +126,8 @@ extern "C" void evolve(const float *table,int tasks,int reps,int runs,int gens,
         auto fit=[&](Code c){return panel.fitness(c);};
         Search<W> s(seeds[2*i+1],start[i],fit(start[i]));
         for(int g=0;g<=gens;g++){
-            if(g)s.step(mode[i],mode[i]==FROZEN?start[i]:tutor[i],fit,mode[i]==LIVE);
+            if(g)s.step(mode[i],(mode[i]==FROZEN || mode[i]==MIX_FROZEN)?start[i]:tutor[i],
+                        fit,mode[i]==LIVE || mode[i]==MIX_LIVE);
             int offset=i*(gens+1)+g;
             history[offset]=s.best;scores[offset]=s.score;
         }

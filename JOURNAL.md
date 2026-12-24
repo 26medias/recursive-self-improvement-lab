@@ -29,3 +29,7 @@ Exploratory question after seeing those results. Could a single fixed probabilit
 ## 05 · One adjustable probability
 
 With incumbent copying, a home-selected rate of 80% reached 96.0433 test skill. The live network reached 96.0505. School training preferred 95%. It was tempting to treat the two 2.4s as a law. That would be too strong given a coarse grid and different problem types. I wrote a separate follow-up protocol and will test the weaker idea that a simple correction helps transfer.
+
+## 06 · Follow-up results
+
+The extra 21 tables brought the total to 200,704 classifier runs. The correction improved training fitness by 0.0717 points in live evolution. On the new exam its advantage was 0.0031 [−0.0105, +0.0162]. Corrected live trailed corrected frozen by 0.0203. The original teacher did beat its founder here by 0.0168 [0.0017, 0.0318] when evaluated through its pupils. This family of synthetic tasks gave some evidence for teaching transfer, but the original external test was inconclusive. My prediction about conservative changes survived as an effect on the objective being optimized. I have no strong evidence for it as a general transfer principle.
