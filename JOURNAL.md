@@ -25,3 +25,7 @@ The live rule gained 0.20559 test-skill points. Its edge over frozen was 0.00558
 The code audit compared independent scalar replays, autograd and manual gradients, first-generation identities and counterfactuals with shuffled hidden metrics. See `checks/verify.py`.
 
 Exploratory question after seeing those results. Could a single fixed probability replace the evolved rule? Try two simple policies. Copy each bit of the incumbent with probability p. Alternatively, copy bits where the top two agree with probability p and toss a fair coin elsewhere. Use p = 0.50 to 0.95 by 0.05, plus 0.98, 0.99 and 1.00. Select on home validation only. Compare that rule directly on the external tasks, and as a fixed teacher of fresh pupils under the same protocol. Check whether the best rates for home search and school training agree. The choice of family is exploratory. The selection criterion never sees external outcomes.
+
+## 05 · One adjustable probability
+
+With incumbent copying, a home-selected rate of 80% reached 96.0433 test skill. The live network reached 96.0505. School training preferred 95%. It was tempting to treat the two 2.4s as a law. That would be too strong given a coarse grid and different problem types. I wrote a separate follow-up protocol and will test the weaker idea that a simple correction helps transfer.

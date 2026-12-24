@@ -72,6 +72,14 @@ template<int B> struct Search {
                 continue;
             }
             float elite=.5f*(sign(candidates[order[0]],j)+sign(candidates[order[1]],j));
+            // Exploratory fixed rules. Modes 150..200 copy the record.
+            // Modes 250..300 copy the elite consensus, breaking ties at random.
+            if(mode>=150){
+                const float source=mode<=200?sign(best,j):elite;
+                const float rate=(mode-(mode<=200?100:200))/100.f;
+                p[j]=.5f+(rate-.5f)*source;
+                continue;
+            }
             if(mode==CEM){
                 p[j]=std::clamp(.5f*p[j]+.25f*(elite+1),.04f,.96f);
                 continue;
