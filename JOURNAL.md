@@ -17,3 +17,11 @@ I will keep three partitions. Generated classification tasks for evolution, diff
 Built 40,960 small classifiers on an RTX 3080. In a 16-family pilot with 24 generations and two fitness streams per task, fresh-stream home validation skill went from 81.018 to 81.981 for live. Frozen reached 81.953. The ordinary elite rule used directly reached 81.918. The gain over the founder looked real enough to explore, but a much simpler method was close. This made the matched feedback control particularly important. See `pilot.py`.
 
 In code review before the pilot I noticed that consecutive states of a single xorshift stream would make the next episode a shifted copy of the last. I used a separate recurrence to generate episode seeds. No held-out surfaces had been built at protocol lock.
+
+## 04 · Locked results and follow-up plan
+
+The live rule gained 0.20559 test-skill points. Its edge over frozen was 0.00558. Its pupil advantage over the founder's pupil was 0.00325, with an interval spanning zero. The gain was already 0.13309 points after the first eight candidates, when every proposer still draws from the same uniform distribution.
+
+The code audit compared independent scalar replays, autograd and manual gradients, first-generation identities and counterfactuals with shuffled hidden metrics. See `checks/verify.py`.
+
+Exploratory question after seeing those results. Could a single fixed probability replace the evolved rule? Try two simple policies. Copy each bit of the incumbent with probability p. Alternatively, copy bits where the top two agree with probability p and toss a fair coin elsewhere. Use p = 0.50 to 0.95 by 0.05, plus 0.98, 0.99 and 1.00. Select on home validation only. Compare that rule directly on the external tasks, and as a fixed teacher of fresh pupils under the same protocol. Check whether the best rates for home search and school training agree. The choice of family is exploratory. The selection criterion never sees external outcomes.
