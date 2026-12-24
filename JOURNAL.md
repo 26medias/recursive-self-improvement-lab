@@ -33,3 +33,9 @@ With incumbent copying, a home-selected rate of 80% reached 96.0433 test skill. 
 ## 06 · Follow-up results
 
 The extra 21 tables brought the total to 200,704 classifier runs. The correction improved training fitness by 0.0717 points in live evolution. On the new exam its advantage was 0.0031 [−0.0105, +0.0162]. Corrected live trailed corrected frozen by 0.0203. The original teacher did beat its founder here by 0.0168 [0.0017, 0.0318] when evaluated through its pupils. This family of synthetic tasks gave some evidence for teaching transfer, but the original external test was inconclusive. My prediction about conservative changes survived as an effect on the objective being optimized. I have no strong evidence for it as a general transfer principle.
+
+## 07 · Reproduction and playable check
+
+Ran the primary experiment, analysis, fixed-probability sweep and follow-up again from a new native build and the same measurement tables. All 316 arrays repeated exactly. All four CSV files and the summary JSON matched byte for byte. This checks computational reproducibility using the saved tables. Independent classifier retraining covered 55 selected recipes and tasks.
+
+The challenge runs a single concrete search in JavaScript. Checking all 512 final champions against three datasets gave the same validation and test scores as the C++ reference at all 9,216 round boundaries. It is possible for a person to win or lose any given trial. There were no human performance tests.

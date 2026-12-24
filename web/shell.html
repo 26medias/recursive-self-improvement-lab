@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6ed">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>Second Seed · Can an AI get better at teaching itself?</title>
+<meta name="description" content="Follow 512 families of tiny neural networks, compare their pupils and try to beat an evolved search rule with one slider.">
+<meta property="og:title" content="Second Seed · An experiment in recursive self-improvement">
+<meta property="og:description" content="The searchers improved. How much of that gain came from letting them choose their own successors?">
+<meta property="og:type" content="website"><meta property="og:url" content="https://second-seed.leap-forward.ca/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2313342d'/%3E%3Cpath d='M15 26Q17 9 27 5Q29 18 17 20M14 21Q3 19 5 9Q15 11 14 21' fill='%23cbeb83'/%3E%3C/svg%3E">
+<style>##STYLE##</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to experiment</a>
+<header>
+<div class="wrap bar">
+<a class="brand" href="#results"><svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true"><path fill="currentColor" d="M20 39Q21 12 39 3Q43 22 24 27L23 39ZM18 30Q1 28 3 11Q18 14 18 30"/></svg>Second Seed</a>
+<nav aria-label="Notebook views"><a href="#results">Results</a><a href="#challenge">Challenge</a><a href="#notebook">Notebook</a></nav>
+<a class="source" href="https://github.com/26medias/second-seed">Source <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+<section id="results" data-enter>
+<div class="intro">
+  <div><div class="tag">Recursive self-improvement</div>
+  <h1>Can an AI get better<br>at <em>teaching itself?</em></h1>
+  <p>A neural network with 12 weights searched for better versions of itself. We followed 512 families for 32 generations, then gave each winner a fresh pupil to teach.</p></div>
+  <canvas width="1100" height="690" id="plant" aria-hidden="true"></canvas>
+</div>
+<div class="plate">
+ <div class="choose">
+  <div class="label">Compare the evidence</div>
+  <div id="views" role="group" aria-label="Comparison">
+  <button data-view="0"><b>Search ability</b><span>Descendant vs. founder</span></button>
+  <button data-view="1"><b>Feedback</b><span>Live vs. frozen proposer</span></button>
+  <button data-view="2"><b>Teaching ability</b><span>Two equally trained pupils</span></button>
+  </div>
+  <a href="#challenge" class="playlink">Try the challenge <span aria-hidden="true">↗</span></a>
+ </div>
+ <div class="chartside">
+  <div class="across">
+   <div class="label" id="metric">Skill gain · points</div>
+   <label class="pick" for="dataset">Dataset <select id="dataset" aria-label="Dataset"><option>All datasets</option><option>Digits</option><option>Wine</option><option>Iris</option></select></label>
+  </div>
+  <div class="readout" aria-live="polite"><strong id="gain"></strong><span id="ci"></span></div>
+  <div id="chart"></div>
+  <div class="axis"><span>Generation</span><div id="checkpoints" role="group" aria-label="Select generation"></div></div>
+ </div>
+</div>
+<div class="interpret"><h2 id="meaning"></h2><div><p id="explain"></p><p class="fine">The band shows a 95% paired bootstrap interval over families. Checkpoint spacing follows doublings after generation 1. <a href="#notebook">Read the method</a></p></div></div>
+</section>
+<section hidden id="challenge" data-enter>
+<div class="subintro">
+<div class="tag">Interactive search</div>
+<h1>Beat <em>generation 32.</em></h1>
+<p>Pick how often to copy each switch from your best recipe. The neural network makes its own choices. You both get the same random draws and six rounds of eight tries.</p>
+</div>
+<div class="game">
+ <div class="across settings"><label>Dataset <select id="task"><option>Digits</option><option>Wine</option><option>Iris</option></select></label>
+ <label>Family <input id="family" type="number" value="1" min="1" max="512"></label>
+ <button class="textbtn" id="reset">Start over</button></div>
+ <div class="board">
+ <div class="duel">
+ <div class="label" id="round">Round 1 / 6</div>
+ <div id="ledger"></div>
+ </div>
+ <div class="control">
+   <div class="across"><label for="copy">Copy probability</label><strong id="rate">80%</strong></div>
+   <input id="copy" type="range" min="50" max="100" step="1" value="80">
+   <div class="across fine"><span>Explore</span><span>Repeat</span></div>
+   <p id="changes"></p>
+   <button id="next">Play next round</button>
+   <p id="message" aria-live="polite"></p>
+  </div>
+ </div>
+</div>
+<div class="interpret"><h2>What are the dots?</h2><div><p>Each row shows a winning training recipe. Its 12 switches set the learning rate, optimizer, momentum, activation, width, initialization, schedule, replay, label smoothing and weight decay. The first three switches work together to set the rate.</p><p>The scoreboard shows the best validation skill so far. After round six we reveal the average test skill of each round’s winner. The models were trained in advance. Your browser runs both search rules on their measured scores.</p></div></div>
+</section>
+<section hidden id="notebook" data-enter>
+<div class="subintro"><div class="tag">Field notes</div><h1>The <em>reset test.</em></h1>
+<p>Improving a researcher and improving its ability to train the next researcher are separate accomplishments. Giving two teachers the same new pupil helps tell them apart.</p></div>
+<article>
+ <h2>The two searches</h2>
+ <div><p><b>Inside each trial</b>, a neural rule picks 12 training switches for a classifier. It sees which recipes scored best on a validation set and proposes eight new recipes per round. We measured every one of the 4,096 possible recipes in advance.</p>
+ <p><b>Outside the trial</b>, the same rule proposes changes to the 48 bits that encode its own weights. Eight candidates compete in each generation. The best researcher so far keeps the job. In the live group, it also takes over proposing the next candidates. In the frozen group, the founder keeps that role.</p></div>
+ <h2>A clean start</h2>
+ <div><p>Each teacher directs eight generations of search for an identical fresh pupil on six new problems. The pupil inherits no weights from its teacher. We then score that pupil on handwritten digits, wine and iris classification. The test labels stay hidden from the search rule throughout.</p>
+ <p>Test skill is 100 times one minus half the mean squared distance between class probabilities and one-hot labels. A score of 100 means every answer was correct with full confidence. We average the selected recipe’s test skill across all six rounds, 32 search streams and four splits per dataset. The intervals describe variation over 512 matched families on these particular tasks.</p></div>
+ <h2>The surprise</h2>
+ <div><p>With all three datasets combined, the frozen branch retained 97.3% of the live branch’s gain over its founder. Even the first batch, sampled uniformly in every branch, accounted for 64.7% of the final gain. An ordinary rule based on the top two candidates trained researchers that scored about as well as the live branch.</p>
+ <p>A simpler policy copied each bit of the best recipe with 80% probability. That single setting, chosen on development tasks, scored 96.0433. The evolved rule scored 96.0505.</p></div>
+ <h2>A second test</h2>
+ <div><p>On four fresh synthetic task families, the live teacher’s pupils gained 0.0168 points over the founder’s pupils. The interval ran from +0.0017 to +0.0318. On the original tasks we could not distinguish the teaching gain from zero.</p>
+ <p>We also tried changing fewer bits when the search grew from 12 to 48 switches. It improved training scores, but its test advantage remained uncertain. These are small, task-dependent effects. The experiments give no evidence of runaway improvement.</p>
+ <p><a href="https://github.com/26medias/second-seed">Explore the code and data ↗</a></p></div>
+</article>
+</section>
+</main>
+<footer class="wrap"><span>Second Seed</span><a href="https://github.com/26medias/second-seed/blob/main/JOURNAL.md">Research journal ↗</a></footer>
+<script>const study=##DATA##;
+##LOGIC##</script>
+</body></html>
